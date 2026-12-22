@@ -105,15 +105,11 @@ fast-moving and single-maintainer).
     (cargo-deny; not in `verify` because it fetches the advisory DB).
   - Frontend: `just install` (bun install — needed in any fresh clone or worktree), `just ui-check`,
     `just ui-test`, `just ui-build`.
-  - Gate: `just verify` = `fmt-check lint test ui-check ui-test ui-build`. `just ci` is the same
-    gate under the name the dev-workflow plugin's pre-push hook runs.
+  - Gate: `just verify` = `fmt-check lint test ui-check ui-test ui-build`.
   - Coverage: `just coverage` (cargo-llvm-cov summary; `just coverage-html` for the report). Run it
     locally about weekly; it is not in CI.
   - DEV box: `just probe-typed`, `just probe-dynamic`, `just dump-plans` (+ `just fmt-plans`).
   - Setup and tracking: `just setup-signing`, `just ready`.
-- The dev-workflow plugin (turboladen/selfie-packages) runs `just fmt-file` after each edit, refuses
-  hand edits to lockfiles, and runs `just ci` before `git push` or `gh pr create`; prefix the
-  command with `SKIP_CI_HOOK=1` to bypass it once.
 - I use **fish**. Emit fish-compatible commands (`set -x FOO bar`, not `export FOO=bar`).
 - Under the hood: frontend tooling is **bun** (`app/ui`); Rust is **cargo** (workspace root); the
   Tauri CLI runs via bun (`bun run tauri …`, wired with `TAURI_APP_PATH=..`).

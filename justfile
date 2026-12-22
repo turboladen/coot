@@ -114,16 +114,6 @@ setup-signing:
 ready:
     bd ready
 
-# The dev-workflow plugin's pre-push hook runs `just ci`; here that is the full gate.
-ci: verify
-
-# Format one file. Claude's format-on-edit hook (dev-workflow plugin) calls this after each edit.
-fmt-file path:
-    #!/usr/bin/env bash
-    case {{ quote(path) }} in
-      *.rs) cargo fmt --all ;;
-    esac
-
 # Line coverage of the workspace tests, as a summary table (`cargo install cargo-llvm-cov`).
 # Run it locally, about weekly; it stays out of CI to save Actions minutes.
 coverage *args:
