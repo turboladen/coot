@@ -113,3 +113,12 @@ setup-signing:
 # Show issues ready to work on.
 ready:
     bd ready
+
+# Line coverage of the workspace tests, as a summary table (`cargo install cargo-llvm-cov`).
+# Run it locally, about weekly; it stays out of CI to save Actions minutes.
+coverage *args:
+    cargo llvm-cov --workspace --all-targets --summary-only {{ args }}
+
+# The same coverage as an HTML report in target/llvm-cov/html
+coverage-html:
+    cargo llvm-cov --workspace --all-targets --html

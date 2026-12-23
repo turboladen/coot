@@ -106,6 +106,8 @@ fast-moving and single-maintainer).
   - Frontend: `just install` (bun install — needed in any fresh clone or worktree), `just ui-check`,
     `just ui-test`, `just ui-build`.
   - Gate: `just verify` = `fmt-check lint test ui-check ui-test ui-build`.
+  - Coverage: `just coverage` (cargo-llvm-cov summary; `just coverage-html` for the report). Run it
+    locally about weekly; it is not in CI.
   - DEV box: `just probe-typed`, `just probe-dynamic`, `just dump-plans` (+ `just fmt-plans`).
   - Setup and tracking: `just setup-signing`, `just ready`.
 - I use **fish**. Emit fish-compatible commands (`set -x FOO bar`, not `export FOO=bar`).
